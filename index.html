@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050811">
+  <title>Sunčev sustav · 3D</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle fill='%23ffc478' cx='16' cy='16' r='9'/%3E%3Cellipse cx='16' cy='16' rx='16' ry='6' transform='rotate(-32 16 16)' fill='none' stroke='%23ffc478' stroke-width='1.7'/%3E%3C/svg%3E">
+</head>
+<body>
+  <main>
+    <canvas id="space" aria-label="3D model Sunčeva sustava. Povuci za okretanje prikaza, a kotačićem miša približi ili udalji prikaz. Sva su tijela dostupna u katalogu."></canvas>
+    <div id="labels"></div>
+    <div class="vignette"></div>
+    <header>
+      <button class="brand" aria-label="Sunčev sustav – početni pogled" title="Početni pogled">
+        <svg width="48" height="48" viewBox="0 0 52 52" fill="none" aria-hidden="true">
+          <g transform="rotate(-34 26 26)" stroke="currentColor">
+            <circle cx="26" cy="26" r="17.5" stroke-width="1.55"/>
+            <path d="M11 18C-3.8 21.7-6.4 31 15.5 34.2C32 36.8 52 32.4 51 25.9C50.6 22.1 46.3 20 41 18.2" stroke-width="1.7" stroke-linecap="round"/>
+            <circle cx="26" cy="26" r="6.8" fill="currentColor" stroke="none"/>
+            <circle cx="39" cy="14.25" r="3" stroke="none" fill="currentColor"/>
+          </g>
+        </svg>
+        <span>Sunčev sustav</span>
+      </button>
+      <nav aria-label="Alati">
+        <button class="search glass pill" data-panel="catalog" aria-label="Pretraži tijela" aria-keyshortcuts="/">
+          <i data-icon="Search"></i><span>Pretraži tijela</span><kbd>/</kbd>
+        </button>
+        <button class="glass circle" id="audio" aria-pressed="false" title="Uključi zvuk" aria-label="Uključi zvuk"><i data-icon="VolumeX"></i></button>
+        <button class="glass circle" data-panel="display" aria-label="Postavke prikaza" title="Postavke prikaza"><i data-icon="SlidersHorizontal"></i></button>
+        <button class="glass circle" id="fullscreen" title="Cijeli ekran" aria-label="Cijeli ekran"><i data-icon="Maximize"></i></button>
+      </nav>
+    </header>
+    <div class="camera-buttons" role="group" aria-label="Kamera">
+      <button id="reset" class="circle glass" title="Vrati početni pogled (H)" aria-label="Vrati početni pogled"><i data-icon="Scan"></i><span class="reticle"></span></button>
+      <div class="zoom glass">
+        <button id="in" title="Približi (+)" aria-label="Približi"><i data-icon="Plus"></i></button>
+        <div></div>
+        <button id="out" title="Udalji (−)" aria-label="Udalji"><i data-icon="Minus"></i></button>
+      </div>
+    </div>
+    <button class="catalog-button glass pill" data-panel="catalog" aria-label="Katalog">
+      <i data-icon="LayoutGrid"></i><span>Katalog</span><i data-icon="ChevronUp"></i>
+    </button>
+    <div class="time-panel glass" role="group" aria-label="Vrijeme simulacije">
+      <button class="date" data-panel="date" title="Odaberi datum i vrijeme">
+        <i data-icon="CalendarDays"></i>
+        <span><b id="day"></b><span id="hour"></span></span>
+      </button>
+      <div class="transport">
+        <button id="slower" title="Uspori ili vrati vrijeme" aria-label="Uspori ili vrati vrijeme"><i data-icon="Rewind"></i></button>
+        <button id="play" aria-label="Pauziraj" title="Pauziraj (razmak)"><i data-icon="Pause"></i></button>
+        <button id="faster" title="Ubrzaj vrijeme" aria-label="Ubrzaj vrijeme"><i data-icon="FastForward"></i></button>
+      </div>
+      <button class="rate" data-panel="speed" title="Brzina simulacije"><span></span><i data-icon="ChevronUp"></i></button>
+    </div>
+    <button id="real-badge" class="pill glass" data-panel="display" hidden><i data-icon="Ruler"></i>Stvarno mjerilo</button>
+    <aside class="panel glass sidepanel" id="details" aria-label="Podaci o tijelu" hidden></aside>
+    <section class="panel glass sidepanel pop" id="catalog" aria-label="Katalog nebeskih tijela" hidden>
+      <div class="heading"><h2>Katalog</h2><button class="close" aria-label="Zatvori katalog"><i data-icon="X"></i></button></div>
+      <label class="query"><i data-icon="Search"></i><input type="search" placeholder="Pretraži tijela" aria-label="Traži u katalogu" autocomplete="off" spellcheck="false"></label>
+      <div class="tabs">
+        <button data-tab="planet" aria-pressed="true">Planeti</button>
+        <button data-tab="dwarf" aria-pressed="false">Patuljasti</button>
+        <button data-tab="moon" aria-pressed="false">Mjeseci</button>
+      </div>
+      <div id="results"></div>
+    </section>
+    <section class="panel glass pop" id="display" aria-label="Postavke prikaza" hidden>
+      <div class="heading"><h2>Prikaz</h2><button class="close" aria-label="Zatvori prikaz"><i data-icon="X"></i></button></div>
+      <div class="modes">
+        <button data-real="false" aria-pressed="true">Pregledno</button>
+        <button data-real="true" aria-pressed="false">Stvarno mjerilo</button>
+      </div>
+      <p class="explain"></p>
+      <div id="toggles"></div>
+      <button class="more" data-panel="help"><i data-icon="CircleHelp"></i>Upute i izvori<i data-icon="ChevronRight"></i></button>
+    </section>
+    <section class="panel glass pop" id="speed" aria-label="Brzina simulacije" hidden>
+      <div class="heading"><h2>Brzina simulacije</h2><button class="close" aria-label="Zatvori brzinu"><i data-icon="X"></i></button></div>
+      <div id="rates"></div>
+      <button class="more" id="reverse" aria-pressed="false"><i data-icon="Undo2"></i>Unazad<i data-icon="Check"></i></button>
+    </section>
+    <form class="panel glass pop" id="date" aria-label="Datum i vrijeme" hidden>
+      <div class="heading"><h2>Datum i vrijeme</h2><button type="button" class="close" aria-label="Zatvori datum"><i data-icon="X"></i></button></div>
+      <label>Datum<input type="date" required min="1800-01-01" max="2050-12-31"></label>
+      <label>Vrijeme (UTC)<input type="time" required></label>
+      <div class="actions"><button type="button" id="today">Sada</button><button type="submit">Primijeni</button></div>
+    </form>
+    <section class="panel glass pop" id="help" aria-label="Upute i izvori" hidden>
+      <div class="heading"><h2>Upute i izvori</h2><button class="close" aria-label="Zatvori upute"><i data-icon="X"></i></button></div>
+      <div class="instructions">
+        <p>Odaberi tijelo u prostoru ili u katalogu. Povuci za okretanje prikaza, a za približavanje upotrijebi kotačić miša ili razmakni dva prsta. U prikazu planeta možeš odabrati njegove mjesece.</p>
+        <dl><dt>Rotacija</dt><dd>← ↑ ↓ →</dd><dt>Zumiranje</dt><dd>+ / −</dd><dt>Pokreni ili zaustavi</dt><dd>Razmak</dd><dt>Pretraga</dt><dd>/</dd><dt>Početni pogled</dt><dd>H</dd><dt>Zatvori</dt><dd>Esc</dd></dl>
+        <h3>O modelu</h3>
+        <p>U preglednom prikazu tijela su uvećana, a razmaci između putanja smanjeni. U stvarnom mjerilu oznake pomažu pronaći tijela manja od piksela. Odaberi ih za pogled izbliza.</p>
+        <p>Datum se odnosi na približne položaje planeta. Model koristi Keplerove putanje za razdoblje od 1800. do 2050. godine. Mjesečeve faze, vrtnja tijela i izgled djelomično snimljenih površina prikazani su približno. Pojasevi su ilustrativni.</p>
+        <h3>Podaci i karte</h3>
+        <p>NASA/JPL Solar System Dynamics · NASA Scientific Visualization Studio · NASA/JPL-Caltech · Celestia (FarGetaNik, Askaniy Anpilogov, Phil Stooke, Björn Jónsson) · Solar System Scope / INOVE (CC BY 4.0).</p>
+        <p><a href="https://ssd.jpl.nasa.gov/planets/approx_pos.html" target="_blank" rel="noreferrer">Orbitalni elementi</a> · <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noreferrer">Karte planeta</a> · <a href="https://svs.gsfc.nasa.gov/4851/" target="_blank" rel="noreferrer">Mliječni put</a></p>
+      </div>
+    </section>
+    <p id="notice" role="status" hidden></p>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
