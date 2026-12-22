@@ -10,14 +10,14 @@ Ako već imaš izrađenu datoteku **`dist/Suncev-sistem.html`**, otvori je u pre
 
 Za prijenos na drugo računalo dovoljna je **samo ta HTML datoteka**: karte, fontovi i programski kod ugrađeni su u nju. Možeš kopirati i cijelu mapu projekta, ali za pregled modela ostale datoteke nisu potrebne. Ako želiš uređivati statičan 3D model u Blenderu ili drugom 3D alatu, kopiraj i `dist/Suncev-sistem.glb`.
 
-**Važno pri kloniranju s Gita:** izrađene HTML i GLB datoteke nisu uključene u repozitorij. Nakon kloniranja ili preuzimanja izvornog koda najprije ih izradi u mapi projekta:
+Gotovi HTML uključen je u repozitorij, pa ga nakon kloniranja ili preuzimanja projekta možeš odmah otvoriti. GLB datoteka nije uključena; ako je želiš izraditi ili želiš obnoviti HTML nakon izmjena, pokreni u mapi projekta:
 
 ```bash
 npm ci
 npm run build
 ```
 
-Za to su potrebni Node.js 22.12+ i npm; instalacija paketa zahtijeva internetsku vezu. Nakon izrade otvori `dist/Suncev-sistem.html`. `npm ci` obično treba pokrenuti samo prvi put ili nakon promjene ovisnosti, a `npm run build` ponovno nakon izmjena izvornog koda, podataka ili tekstura koje želiš uključiti u završne datoteke.
+Za izradu su potrebni Node.js 22.12+ i npm; instalacija paketa zahtijeva internetsku vezu. `npm ci` obično treba pokrenuti samo prvi put ili nakon promjene ovisnosti, a `npm run build` ponovno nakon izmjena izvornog koda, podataka ili tekstura koje želiš uključiti u završne datoteke.
 
 Korijenski **`index.html` nije samostalna verzija**: ovisi o izvornom kodu i resursima projekta. Nemoj kopirati samo njega; za samostalno pokretanje ili dijeljenje koristi `dist/Suncev-sistem.html`.
 
