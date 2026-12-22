@@ -2,6 +2,8 @@
 
 Interaktivni 3D model Sunčeva sustava radi u modernom pregledniku s podrškom za WebGL 2.
 
+**[Otvori Sunčev sustav na GitHub Pagesu](https://dragan071.github.io/suncev-sustav/)** — nije potrebna instalacija.
+
 ![Početni pogled na Sunce i svih osam planeta](dist/Pregled.jpg)
 
 ## Pokretanje i kopiranje
