@@ -1,8 +1,25 @@
 # Sunčev sustav u 3D
 
-Nakon preuzimanja projekta pokreni `npm ci` i `npm run build`, zatim otvori `dist/Suncev-sistem.html` u pregledniku s podrškom za WebGL 2. Sve karte, fontovi i programski kod nalaze se u datoteci pa model radi i bez interneta. Ista naredba izrađuje i `dist/Suncev-sistem.glb` za Blender i druge 3D alate: statičan model u preglednom mjerilu s odvojenim tijelima, prstenovima i putanjama osam planeta.
+Interaktivni 3D model Sunčeva sustava radi u modernom pregledniku s podrškom za WebGL 2.
 
 ![Početni pogled na Sunce i svih osam planeta](dist/Pregled.jpg)
+
+## Pokretanje i kopiranje
+
+Ako već imaš izrađenu datoteku **`dist/Suncev-sistem.html`**, otvori je u pregledniku dvostrukim klikom. Za pokretanje nisu potrebni internet, Node.js ni naredbe `npm ci` ili `npm run build`.
+
+Za prijenos na drugo računalo dovoljna je **samo ta HTML datoteka**: karte, fontovi i programski kod ugrađeni su u nju. Možeš kopirati i cijelu mapu projekta, ali za pregled modela ostale datoteke nisu potrebne. Ako želiš uređivati statičan 3D model u Blenderu ili drugom 3D alatu, kopiraj i `dist/Suncev-sistem.glb`.
+
+**Važno pri kloniranju s Gita:** izrađene HTML i GLB datoteke nisu uključene u repozitorij. Nakon kloniranja ili preuzimanja izvornog koda najprije ih izradi u mapi projekta:
+
+```bash
+npm ci
+npm run build
+```
+
+Za to su potrebni Node.js 22.12+ i npm; instalacija paketa zahtijeva internetsku vezu. Nakon izrade otvori `dist/Suncev-sistem.html`. `npm ci` obično treba pokrenuti samo prvi put ili nakon promjene ovisnosti, a `npm run build` ponovno nakon izmjena izvornog koda, podataka ili tekstura koje želiš uključiti u završne datoteke.
+
+Korijenski **`index.html` nije samostalna verzija**: ovisi o izvornom kodu i resursima projekta. Nemoj kopirati samo njega; za samostalno pokretanje ili dijeljenje koristi `dist/Suncev-sistem.html`.
 
 ## Istraživanje
 
